@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - VibeSphere</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- Top Global Navbar -->
+  <header id="global-navbar"></header>
+
+  <!-- Main Multi-Column Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Left Sidebar (Desktop Only) -->
+      <aside class="hidden md:block md:col-span-3 lg:col-span-3" id="left-sidebar"></aside>
+
+      <!-- Center Settings Content -->
+      <main class="col-span-12 md:col-span-9 lg:col-span-7 space-y-6">
+
+        <!-- Header -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-5 border border-slate-200 dark:border-slate-700/60 shadow-sm">
+          <h1 class="text-xl font-extrabold text-slate-900 dark:text-slate-100">Account & Platform Settings</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Customize your appearance, security, notifications, and data</p>
+        </div>
+
+        <!-- 1. Appearance / Theme Customizer -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-6 border border-slate-200 dark:border-slate-700/60 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+              <i class="fa-solid fa-palette text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Appearance & Theme</h3>
+              <p class="text-xs text-slate-400">Switch between dark mode and light mode</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button 
+              onclick="setExplicitTheme('light')" 
+              class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex items-center gap-3 transition-all text-left bg-slate-50 dark:bg-slate-900/50"
+            >
+              <i class="fa-solid fa-sun text-2xl text-amber-500"></i>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200">Light Mode</h4>
+                <p class="text-[10px] text-slate-400">Crisp & bright</p>
+              </div>
+            </button>
+
+            <button 
+              onclick="setExplicitTheme('dark')" 
+              class="p-4 rounded-2xl border-2 border-indigo-500 flex items-center gap-3 transition-all text-left bg-indigo-50/20 dark:bg-indigo-900/20"
+            >
+              <i class="fa-solid fa-moon text-2xl text-indigo-400"></i>
+              <div>
+                <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200">Dark Mode</h4>
+                <p class="text-[10px] text-slate-400">Modern contrast</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Privacy & Security -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-6 border border-slate-200 dark:border-slate-700/60 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+              <i class="fa-solid fa-shield-halved text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Privacy & Visibility</h3>
+              <p class="text-xs text-slate-400">Control who sees your posts and activity</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2 divide-y divide-slate-100 dark:divide-slate-700/50">
+            <div class="flex items-center justify-between pt-2">
+              <div>
+                <h4 class="font-semibold text-xs text-slate-800 dark:text-slate-200">Private Profile</h4>
+                <p class="text-[11px] text-slate-400">Only approved followers can view your feed and stories</p>
+              </div>
+              <input type="checkbox" onchange="showToast('Privacy preference saved!', 'success')" class="w-4 h-4 text-indigo-600 rounded" />
+            </div>
+
+            <div class="flex items-center justify-between pt-3">
+              <div>
+                <h4 class="font-semibold text-xs text-slate-800 dark:text-slate-200">Show Online Status</h4>
+                <p class="text-[11px] text-slate-400">Allow mutual contacts to see when you're active</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Status preference saved!', 'success')" class="w-4 h-4 text-indigo-600 rounded" />
+            </div>
+
+            <div class="flex items-center justify-between pt-3">
+              <div>
+                <h4 class="font-semibold text-xs text-slate-800 dark:text-slate-200">Read Receipts</h4>
+                <p class="text-[11px] text-slate-400">Show blue checkmarks when you read incoming messages</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Read receipt preference saved!', 'success')" class="w-4 h-4 text-indigo-600 rounded" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Notification Preferences -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-6 border border-slate-200 dark:border-slate-700/60 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center">
+              <i class="fa-solid fa-bell text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Notifications</h3>
+              <p class="text-xs text-slate-400">Choose what alerts you receive</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold text-xs text-slate-800 dark:text-slate-200">Post Interactions</h4>
+                <p class="text-[11px] text-slate-400">Likes, comments, and shares on your posts</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Notification preference updated!', 'success')" class="w-4 h-4 text-indigo-600 rounded" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold text-xs text-slate-800 dark:text-slate-200">Direct Messages</h4>
+                <p class="text-[11px] text-slate-400">Popups and audio chime on incoming messages</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Notification preference updated!', 'success')" class="w-4 h-4 text-indigo-600 rounded" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Data Management & Reset -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-6 border border-rose-200/50 dark:border-rose-900/30 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+              <i class="fa-solid fa-database text-base"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Local Data Storage</h3>
+              <p class="text-xs text-slate-400">Manage your browser local state and seed data</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            All posts, stories, messages, and likes are saved directly into your browser's LocalStorage. You can reset to the original default dataset anytime.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button 
+              onclick="exportBackupData()" 
+              class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-download"></i> Export Data Backup
+            </button>
+
+            <button 
+              onclick="resetDataConfirm()" 
+              class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors flex items-center gap-1.5 shadow-md shadow-rose-600/20"
+            >
+              <i class="fa-solid fa-arrow-rotate-left"></i> Reset to Default Demo Data
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2.5 px-4 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-medium">Feed</span>
+    </a>
+    <a href="explore.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-compass text-lg"></i>
+      <span class="text-[10px] font-medium">Explore</span>
+    </a>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+    <a href="messages.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-paper-plane text-lg"></i>
+      <span class="text-[10px] font-medium">Chats</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-user text-lg"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('settings');
+      renderLeftSidebar('settings');
+    });
+
+    function setExplicitTheme(theme) {
+      window.vibeStore.setTheme(theme);
+      showToast(`Switched to ${theme} mode!`, 'info');
+      updateThemeIcon();
+    }
+
+    function resetDataConfirm() {
+      if (confirm('Are you sure you want to reset all posts, stories, and chats back to default demo data?')) {
+        window.vibeStore.resetAllData();
+      }
+    }
+
+    function exportBackupData() {
+      const data = {
+        user: window.vibeStore.getCurrentUser(),
+        posts: window.vibeStore.getPosts(),
+        stories: window.vibeStore.getStories(),
+        chats: window.vibeStore.getChats(),
+        notifications: window.vibeStore.getNotifications(),
+        exportTime: new Date().toISOString()
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vibesphere-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data exported successfully! 📁', 'success');
+    }
+  </script>
+</body>
+</html>

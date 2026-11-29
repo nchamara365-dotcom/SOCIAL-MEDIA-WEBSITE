@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Bookmarks - VibeSphere</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- Top Global Navbar -->
+  <header id="global-navbar"></header>
+
+  <!-- Main Multi-Column Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Left Sidebar (Desktop Only) -->
+      <aside class="hidden md:block md:col-span-3 lg:col-span-3" id="left-sidebar"></aside>
+
+      <!-- Center Saved Posts Column -->
+      <main class="col-span-12 md:col-span-9 lg:col-span-6 space-y-4">
+        
+        <!-- Header banner -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-5 border border-slate-200 dark:border-slate-700/60 shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-bookmark"></i>
+            </div>
+            <div>
+              <h1 class="text-xl font-extrabold text-slate-900 dark:text-slate-100">Saved Bookmarks</h1>
+              <p class="text-xs text-slate-400 mt-0.5">Your private collection of posts, ideas & inspirations</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-slate-400" id="saved-count-label">0 items</span>
+        </div>
+
+        <!-- Saved Posts Container -->
+        <div id="saved-posts-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+
+      </main>
+
+      <!-- Right Sidebar (Desktop Only) -->
+      <aside class="hidden lg:block lg:col-span-3" id="right-sidebar"></aside>
+
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2.5 px-4 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-medium">Feed</span>
+    </a>
+    <a href="explore.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-compass text-lg"></i>
+      <span class="text-[10px] font-medium">Explore</span>
+    </a>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+    <a href="messages.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-paper-plane text-lg"></i>
+      <span class="text-[10px] font-medium">Chats</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-user text-lg"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('saved');
+      renderLeftSidebar('saved');
+      renderRightSidebar();
+      renderSavedPosts();
+    });
+
+    function renderSavedPosts() {
+      const container = document.getElementById('saved-posts-container');
+      const countLabel = document.getElementById('saved-count-label');
+      if (!container) return;
+
+      const posts = window.vibeStore.getPosts();
+      const saved = posts.filter(p => p.isSaved);
+
+      if (countLabel) countLabel.innerText = `${saved.length} item${saved.length === 1 ? '' : 's'}`;
+
+      if (saved.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200 dark:border-slate-700/60 p-8">
+            <div class="w-16 h-16 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl mx-auto mb-4">
+              <i class="fa-regular fa-bookmark"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 dark:text-slate-200 text-base">Save posts for later</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+              Whenever you see a vibe, photo or article you want to revisit, tap the bookmark icon to save it here.
+            </p>
+            <a href="index.html" class="mt-4 inline-block px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-500/20">
+              Browse Feed
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = saved.map(p => createPostHTML(p)).join('');
+    }
+  </script>
+</body>
+</html>

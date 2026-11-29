@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications - VibeSphere</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- Top Global Navbar -->
+  <header id="global-navbar"></header>
+
+  <!-- Main Multi-Column Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Left Sidebar (Desktop Only) -->
+      <aside class="hidden md:block md:col-span-3 lg:col-span-3" id="left-sidebar"></aside>
+
+      <!-- Center Notifications Column -->
+      <main class="col-span-12 md:col-span-9 lg:col-span-6 space-y-4">
+        
+        <!-- Notifications Header -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-5 border border-slate-200 dark:border-slate-700/60 shadow-sm flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-extrabold text-slate-900 dark:text-slate-100">Notifications</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Stay updated on your interactions & community mentions</p>
+          </div>
+          <button 
+            onclick="handleMarkAllRead()" 
+            class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-check-double text-indigo-500"></i>
+            <span>Mark all read</span>
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <button onclick="filterNotifs('all', this)" class="notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25">All</button>
+          <button onclick="filterNotifs('unread', this)" class="notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">Unread</button>
+          <button onclick="filterNotifs('like', this)" class="notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">Likes</button>
+          <button onclick="filterNotifs('comment', this)" class="notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">Comments</button>
+          <button onclick="filterNotifs('follow', this)" class="notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">Follows</button>
+        </div>
+
+        <!-- Notifications List Container -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-sm divide-y divide-slate-100 dark:divide-slate-700/60 overflow-hidden" id="notifs-container">
+          <!-- Rendered by JS -->
+        </div>
+
+      </main>
+
+      <!-- Right Sidebar (Desktop Only) -->
+      <aside class="hidden lg:block lg:col-span-3" id="right-sidebar"></aside>
+
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2.5 px-4 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-medium">Feed</span>
+    </a>
+    <a href="explore.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-compass text-lg"></i>
+      <span class="text-[10px] font-medium">Explore</span>
+    </a>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+    <a href="messages.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-paper-plane text-lg"></i>
+      <span class="text-[10px] font-medium">Chats</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-user text-lg"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('notifications');
+      renderLeftSidebar('notifications');
+      renderRightSidebar();
+      renderNotificationsList();
+    });
+
+    function renderNotificationsList() {
+      const container = document.getElementById('notifs-container');
+      if (!container) return;
+
+      const notifs = window.vibeStore.getNotifications();
+      let filtered = notifs;
+
+      if (currentFilter === 'unread') {
+        filtered = notifs.filter(n => !n.isRead);
+      } else if (currentFilter !== 'all') {
+        filtered = notifs.filter(n => n.type === currentFilter);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 p-8">
+            <i class="fa-regular fa-bell text-4xl text-slate-400 mb-3"></i>
+            <h3 class="font-bold text-slate-700 dark:text-slate-300 text-sm">No notifications found</h3>
+            <p class="text-xs text-slate-400 mt-1">You're all caught up with your updates!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const iconTypeMap = {
+        like: '<div class="w-8 h-8 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-heart"></i></div>',
+        comment: '<div class="w-8 h-8 rounded-full bg-indigo-500/10 text-indigo-500 flex items-center justify-center"><i class="fa-solid fa-comment"></i></div>',
+        follow: '<div class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-user-plus"></i></div>',
+        mention: '<div class="w-8 h-8 rounded-full bg-purple-500/10 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-at"></i></div>'
+      };
+
+      container.innerHTML = filtered.map(n => `
+        <div class="p-4 flex items-center gap-3.5 transition-colors ${!n.isRead ? 'bg-indigo-50/40 dark:bg-slate-700/20' : 'hover:bg-slate-50 dark:hover:bg-slate-700/10'}">
+          <div class="relative flex-shrink-0">
+            <img src="${n.user.avatar}" class="w-11 h-11 rounded-full object-cover" />
+            <div class="absolute -bottom-1 -right-1">
+              ${iconTypeMap[n.type] || iconTypeMap.like}
+            </div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-snug">
+              <span class="font-bold">${n.user.name}</span> ${n.content}
+            </p>
+            <span class="text-[11px] text-slate-400 font-medium mt-1 inline-block">${n.time}</span>
+          </div>
+          ${!n.isRead ? '<span class="w-2.5 h-2.5 rounded-full bg-indigo-500 flex-shrink-0"></span>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function handleMarkAllRead() {
+      window.vibeStore.markAllNotificationsRead();
+      renderNotificationsList();
+      renderNavbar('notifications');
+      showToast('All notifications marked as read ✨', 'success');
+    }
+
+    function filterNotifs(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.notif-tab-btn').forEach(b => {
+        b.className = 'notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
+      });
+      btn.className = 'notif-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25';
+      renderNotificationsList();
+    }
+  </script>
+</body>
+</html>

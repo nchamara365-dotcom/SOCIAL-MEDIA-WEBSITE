@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeSphere - Discover, Connect & Share</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- Top Global Navbar -->
+  <header id="global-navbar"></header>
+
+  <!-- Main Multi-Column Grid Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Left Sidebar (Desktop Only) -->
+      <aside class="hidden md:block md:col-span-3 lg:col-span-3" id="left-sidebar">
+        <!-- Rendered by js/app.js -->
+      </aside>
+
+      <!-- Center Main Feed Column -->
+      <main class="col-span-12 md:col-span-9 lg:col-span-6 space-y-5">
+        
+        <!-- Stories Carousel Section -->
+        <section class="bg-white dark:bg-slate-800/80 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/60 shadow-sm">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400">Stories</h3>
+            <button onclick="openCreateStoryModal()" class="text-xs text-indigo-500 font-semibold hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-plus text-[10px]"></i> Add Story
+            </button>
+          </div>
+          <div id="stories-container">
+            <!-- Rendered by js/app.js -->
+          </div>
+        </section>
+
+        <!-- Quick Post Creation Input Box -->
+        <section class="bg-white dark:bg-slate-800/80 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/60 shadow-sm">
+          <div class="flex items-center gap-3">
+            <img id="quick-post-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover" />
+            <button onclick="openCreatePostModal()" class="flex-1 text-left bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full px-5 py-2.5 text-sm transition-all border border-slate-200 dark:border-slate-600/50">
+              What's on your mind, Kasun? Share a vibe...
+            </button>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60 grid grid-cols-3 gap-2">
+            <button onclick="openCreatePostModal()" class="flex items-center justify-center gap-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i class="fa-regular fa-image text-emerald-500 text-base"></i>
+              <span>Photo / Video</span>
+            </button>
+            <button onclick="openCreateStoryModal()" class="flex items-center justify-center gap-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i class="fa-solid fa-bolt text-amber-500 text-base"></i>
+              <span>Story</span>
+            </button>
+            <button onclick="openCreatePostModal()" class="flex items-center justify-center gap-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i class="fa-regular fa-face-smile text-pink-500 text-base"></i>
+              <span>Feeling / Tag</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Feed Filter Navigation Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <button onclick="changeFeedTab('all', this)" class="feed-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25">
+            For You
+          </button>
+          <button onclick="changeFeedTab('trending', this)" class="feed-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">
+            🔥 Trending
+          </button>
+          <button onclick="changeFeedTab('media', this)" class="feed-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">
+            📸 Media Only
+          </button>
+        </div>
+
+        <!-- Main Feed Posts Container -->
+        <div id="feed-container" class="space-y-4">
+          <!-- Rendered by js/app.js -->
+        </div>
+
+      </main>
+
+      <!-- Right Sidebar (Desktop Only) -->
+      <aside class="hidden lg:block lg:col-span-3" id="right-sidebar">
+        <!-- Rendered by js/app.js -->
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2.5 px-4 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-indigo-600 dark:text-indigo-400">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-bold">Feed</span>
+    </a>
+    <a href="explore.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-compass text-lg"></i>
+      <span class="text-[10px] font-medium">Explore</span>
+    </a>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+    <a href="messages.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-paper-plane text-lg"></i>
+      <span class="text-[10px] font-medium">Chats</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-user text-lg"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('home');
+      renderLeftSidebar('home');
+      renderRightSidebar();
+      renderStories();
+      renderFeed('all');
+
+      // Update quick post avatar
+      const user = window.vibeStore.getCurrentUser();
+      const qAvatar = document.getElementById('quick-post-avatar');
+      if (qAvatar) qAvatar.src = user.avatar;
+    });
+
+    function changeFeedTab(filter, btn) {
+      document.querySelectorAll('.feed-tab-btn').forEach(b => {
+        b.className = 'feed-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
+      });
+      btn.className = 'feed-tab-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25';
+      renderFeed(filter);
+    }
+  </script>
+</body>
+</html>

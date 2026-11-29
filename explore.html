@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore & Discover - VibeSphere</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- Top Global Navbar -->
+  <header id="global-navbar"></header>
+
+  <!-- Main Multi-Column Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Left Sidebar (Desktop Only) -->
+      <aside class="hidden md:block md:col-span-3 lg:col-span-3" id="left-sidebar"></aside>
+
+      <!-- Center Main Explore Column -->
+      <main class="col-span-12 md:col-span-9 lg:col-span-9 space-y-6">
+
+        <!-- Explore Hero / Search Header -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-purple-900 to-slate-900 p-6 sm:p-8 text-white shadow-xl">
+          <div class="relative z-10 max-w-xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-indigo-200 mb-3">
+              <i class="fa-solid fa-compass"></i> Discover Community
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Explore Trending Vibes & Creators
+            </h1>
+            <p class="mt-2 text-sm text-slate-300">
+              Browse world-class photography, trending discussions, and connect with creative minds worldwide.
+            </p>
+
+            <!-- Big Search Input -->
+            <div class="mt-5 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input 
+                id="explore-search-input"
+                type="text" 
+                placeholder="Search topics, creators, styles, photography..." 
+                class="w-full pl-11 pr-4 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                oninput="filterExploreItems(this.value)"
+              />
+            </div>
+          </div>
+
+          <!-- Abstract decorative background circles -->
+          <div class="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/30 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute right-20 -bottom-10 w-48 h-48 bg-pink-500/25 rounded-full blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- Topic Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="category-pills">
+          <button onclick="selectCategory('All', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25">All</button>
+          <button onclick="selectCategory('Travel', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">✈️ Travel</button>
+          <button onclick="selectCategory('Photography', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">📸 Photography</button>
+          <button onclick="selectCategory('Tech', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">💻 Tech & Code</button>
+          <button onclick="selectCategory('Design', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">🎨 Design</button>
+          <button onclick="selectCategory('Nature', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">🌿 Nature</button>
+          <button onclick="selectCategory('Lifestyle', this)" class="category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">✨ Lifestyle</button>
+        </div>
+
+        <!-- Featured Creators Row -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Featured Creators</h3>
+            <span class="text-xs text-slate-400">Discover new voices</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="creators-row">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Visual Media Gallery Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Popular Visual Vibes</h3>
+            <span class="text-xs text-slate-400" id="item-count-label">Showing all items</span>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="explore-grid">
+            <!-- Explore items injected by JS -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2.5 px-4 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-medium">Feed</span>
+    </a>
+    <a href="explore.html" class="flex flex-col items-center gap-0.5 text-indigo-600 dark:text-indigo-400">
+      <i class="fa-solid fa-compass text-lg"></i>
+      <span class="text-[10px] font-bold">Explore</span>
+    </a>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+    <a href="messages.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-paper-plane text-lg"></i>
+      <span class="text-[10px] font-medium">Chats</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-indigo-500">
+      <i class="fa-regular fa-user text-lg"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Curated Explore Media Items
+    const exploreItems = [
+      {
+        id: 'exp_1',
+        title: 'Nine Arches Bridge, Demodara',
+        image: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=800&q=80',
+        creator: 'Dilki Fernando',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+        likes: 1240,
+        comments: 84,
+        category: 'Travel'
+      },
+      {
+        id: 'exp_2',
+        title: 'Minimalist Workspace Setup 2026',
+        image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80',
+        creator: 'Apeksha Senaratne',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
+        likes: 920,
+        comments: 42,
+        category: 'Design'
+      },
+      {
+        id: 'exp_3',
+        title: 'Cyberpunk Code & Ultrawide Setup',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+        creator: 'Sahan Perera',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+        likes: 1850,
+        comments: 112,
+        category: 'Tech'
+      },
+      {
+        id: 'exp_4',
+        title: 'Golden Sunset Surf in Mirissa',
+        image: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=800&q=80',
+        creator: 'Kavindu Silva',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
+        likes: 740,
+        comments: 31,
+        category: 'Lifestyle'
+      },
+      {
+        id: 'exp_5',
+        title: 'Lush Tea Plantations in Nuwara Eliya',
+        image: 'https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=800&q=80',
+        creator: 'Dilki Fernando',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+        likes: 2100,
+        comments: 98,
+        category: 'Nature'
+      },
+      {
+        id: 'exp_6',
+        title: 'Portrait in Cinematic Golden Hour',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+        creator: 'Tharushi J.',
+        avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80',
+        likes: 1450,
+        comments: 67,
+        category: 'Photography'
+      },
+      {
+        id: 'exp_7',
+        title: 'Architecture & Geometry in Modern Design',
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+        creator: 'Apeksha Senaratne',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
+        likes: 670,
+        comments: 19,
+        category: 'Design'
+      },
+      {
+        id: 'exp_8',
+        title: 'Mechanical Keyboards & Clean Desk',
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+        creator: 'Sahan Perera',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+        likes: 1120,
+        comments: 53,
+        category: 'Tech'
+      },
+      {
+        id: 'exp_9',
+        title: 'Tropical Beach Coconut Palms',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+        creator: 'Kavindu Silva',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
+        likes: 980,
+        comments: 38,
+        category: 'Travel'
+      }
+    ];
+
+    let currentCategory = 'All';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('explore');
+      renderLeftSidebar('explore');
+      renderFeaturedCreators();
+      renderExploreGrid(exploreItems);
+    });
+
+    function renderFeaturedCreators() {
+      const row = document.getElementById('creators-row');
+      if (!row) return;
+
+      const users = window.vibeStore.getUsers();
+      row.innerHTML = users.slice(0, 4).map(u => `
+        <div class="bg-white dark:bg-slate-800/80 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm flex flex-col items-center text-center">
+          <img src="${u.avatar}" class="w-14 h-14 rounded-full object-cover ring-2 ring-indigo-500/30" />
+          <h4 class="font-bold text-xs text-slate-800 dark:text-slate-100 mt-2 truncate w-full">${u.name}</h4>
+          <p class="text-[10px] text-slate-400 truncate w-full">${u.handle}</p>
+          <button 
+            onclick="handleFollowClick('${u.id}', this)"
+            class="mt-2.5 w-full py-1.5 rounded-xl text-[11px] font-bold transition-all ${
+              u.isFollowing 
+                ? 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200' 
+                : 'bg-indigo-600 text-white hover:bg-indigo-700'
+            }"
+          >
+            ${u.isFollowing ? 'Following' : 'Follow'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderExploreGrid(items) {
+      const grid = document.getElementById('explore-grid');
+      const label = document.getElementById('item-count-label');
+      if (!grid) return;
+
+      if (label) label.innerText = `Showing ${items.length} vibes`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 p-8">
+            <i class="fa-regular fa-compass text-4xl text-slate-400 mb-3"></i>
+            <h4 class="font-bold text-slate-700 dark:text-slate-300">No vibes found in this category</h4>
+            <p class="text-xs text-slate-400 mt-1">Try another search or filter!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="group relative rounded-2xl overflow-hidden aspect-square bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300" onclick="openLightbox('${item.image}')">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          
+          <!-- Category badge -->
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/50 text-white backdrop-blur-md">
+            ${item.category}
+          </span>
+
+          <!-- Hover Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-end text-white">
+            <h4 class="font-bold text-sm leading-tight drop-shadow">${item.title}</h4>
+            <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/20 text-xs">
+              <div class="flex items-center gap-2">
+                <img src="${item.avatar}" class="w-6 h-6 rounded-full object-cover border border-white/40" />
+                <span class="font-medium text-xs drop-shadow">${item.creator}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-heart text-rose-500"></i> ${item.likes}</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-comment text-indigo-400"></i> ${item.comments}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.category-btn').forEach(b => {
+        b.className = 'category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
+      });
+      btn.className = 'category-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-500/25';
+
+      if (category === 'All') {
+        renderExploreGrid(exploreItems);
+      } else {
+        const filtered = exploreItems.filter(i => i.category.toLowerCase() === category.toLowerCase());
+        renderExploreGrid(filtered);
+      }
+    }
+
+    function filterExploreItems(query) {
+      const q = query.trim().toLowerCase();
+      let filtered = exploreItems;
+      if (currentCategory !== 'All') {
+        filtered = filtered.filter(i => i.category.toLowerCase() === currentCategory.toLowerCase());
+      }
+      if (q) {
+        filtered = filtered.filter(i => 
+          i.title.toLowerCase().includes(q) || 
+          i.creator.toLowerCase().includes(q) || 
+          i.category.toLowerCase().includes(q)
+        );
+      }
+      renderExploreGrid(filtered);
+    }
+  </script>
+</body>
+</html>
